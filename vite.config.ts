@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Relative base ensures built assets resolve under both /basuraSort/ (GitHub Pages) and /
+    base: './',
     plugins: [
       react(),
       tailwindcss(),

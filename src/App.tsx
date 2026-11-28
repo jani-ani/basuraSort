@@ -51,7 +51,8 @@ export default function App() {
       setError(null);
 
       try {
-        const response = await fetch('/api/classify', {
+        const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+        const response = await fetch(`${apiBase}/api/classify`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -60,6 +61,13 @@ export default function App() {
             userNote: trimmedNote,
           }),
         });
+
+        const contentType = response.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          throw new Error(
+            'Classification backend (/api/classify) is unavailable on static hosting. Deploy server.ts on a Node host or set VITE_API_BASE_URL.'
+          );
+        }
 
         const payload = (await response.json()) as WasteClassificationResult & {
           error?: string;
