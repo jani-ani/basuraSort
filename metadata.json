@@ -1,0 +1,6 @@
+{
+  "name": "basuraSort",
+  "description": "Campus waste-sorting assistant for Cebu, Philippines following Philippine RA 9003 ecological solid waste segregation principles.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
