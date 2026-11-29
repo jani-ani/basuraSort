@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import express, { type Request, type Response } from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
@@ -116,6 +116,36 @@ function getGeminiClient(): GoogleGenAI {
 async function createApp() {
   const app = express();
   app.use(express.json({ limit: '15mb' }));
+
+  const allowedOrigins = new Set([
+    'https://jani-ani.github.io',
+    'http://localhost:3000',
+    'http://localhost:5173',
+  ]);
+  for (const rawOrigin of [
+    ...(process.env.ALLOWED_ORIGINS || process.env.ALLOWED_ORIGIN || '').split(','),
+    process.env.APP_URL || '',
+  ]) {
+    const cleaned = rawOrigin.trim().replace(/\/$/, '');
+    if (cleaned) {
+      allowedOrigins.add(cleaned);
+    }
+  }
+
+  app.use('/api', (req: Request, res: Response, next: NextFunction) => {
+    const origin = req.headers.origin?.replace(/\/$/, '');
+    if (origin && allowedOrigins.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+    }
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true });

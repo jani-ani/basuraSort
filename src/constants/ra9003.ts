@@ -81,24 +81,24 @@ export const SAMPLE_WASTE_ITEMS: SampleWasteItem[] = [
     id: 'sample-pet-bottle',
     label: 'Clear plastic bottle',
     hint: 'Recyclable check',
-    imageUrl: '/src/assets/images/sample_pet_bottle_1795778846392.jpg',
+    imageUrl: './src/assets/images/sample_pet_bottle_1795778846392.jpg',
   },
   {
     id: 'sample-banana-peel',
     label: 'Banana peel',
     hint: 'Biodegradable check',
-    imageUrl: '/src/assets/images/sample_banana_peel_1795778847612.jpg',
+    imageUrl: './src/assets/images/sample_banana_peel_1795778847612.jpg',
   },
   {
     id: 'sample-plastic-sachet',
     label: 'Foil-lined sachet',
     hint: 'Single-use plastic check',
-    imageUrl: '/src/assets/images/sample_plastic_sachet_1795778847350.jpg',
+    imageUrl: './src/assets/images/sample_plastic_sachet_1795778847350.jpg',
   },
   {
     id: 'sample-aa-battery',
     label: 'Used AA battery',
     hint: 'Hazardous check',
-    imageUrl: '/src/assets/images/sample_aa_battery_1795778846754.jpg',
+    imageUrl: './src/assets/images/sample_aa_battery_1795778846754.jpg',
   },
 ];
